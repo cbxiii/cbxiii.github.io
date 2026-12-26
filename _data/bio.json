@@ -9,8 +9,8 @@
     "summary": "I am studying for a B.S. in Computer Science in the Department of Information and Computer Sciences at the University of Hawaii. I expect to graduate in Spring 2027.",
     "location": { "address": "", "postalCode": "96822", "city": "Honolulu", "countryCode": "USA", "region": "Hawaii" },
     "profiles": [
-      { "network": "github", "username": "cbxiii", "url": "http://github.com/cbxiii" },
-      { "network": "linkedin", "username": "Charles Brown III", "url": "http://linkedin.com/in/charlesbrown-iii" }
+      { "network": "github", "username": "cbxiii", "url": "https://github.com/cbxiii" },
+      { "network": "linkedin", "username": "Charles Brown III", "url": "https://www.linkedin.com/in/charlesbrown-iii" }
     ]
   },
   "interests": [
@@ -77,7 +77,7 @@
   "volunteer": [
     {
       "organization": "8bit",
-      "website": "https://8bithawaii.org/",
+      "website": "https://github.com/8bitUHM",
       "position": "Board Member",
       "startDate": "2024-08",
       "endDate": "Present",
