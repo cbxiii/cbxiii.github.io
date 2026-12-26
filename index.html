@@ -1,8 +1,72 @@
 ---
 title: Home
-layout: home
+layout: default
 ---
+{% assign bio = site.data.bio.basics %}
+<main class="album">
+  <header class="cover">
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#notes">Liner notes</a>
+      <a href="#essays">Essays</a>
+      <a href="{{ '/resume.html' | relative_url }}">Resume</a>
+    </nav>
+    <div class="record">
+      <div class="sleeve">
+        <h1>{{ bio.name }}</h1>
+        <span lang="ja">明日はきれい</span>
+      </div>
+    </div>
+    <a class="down" href="#projects" aria-label="Scroll to projects">
+      <svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true">
+        <path d="M15 2V32 M3 20L15 32L27 20" stroke="currentColor" stroke-width="2" fill="none"/>
+      </svg>
+    </a>
+  </header>
 
-{% include about/about.html %}
-{% include projects/projects.html limit=4 %}
-{% include essays/essays.html limit=6 %}
+  <section id="projects">
+    <div class="reveal"><h2>Projects</h2></div>
+    <ol>
+      {% assign projects = site.pages | where: "type", "project" | sort: "date" | reverse %}
+      {% for project in projects %}
+        {% unless project.draft %}
+          <li>
+            <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
+            <p>{{ project.summary | escape }}</p>
+          </li>
+        {% endunless %}
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section id="notes">
+    <h2>Liner notes</h2>
+    <h3>Tomorrow is beautiful.</h3>
+    <p>{{ bio.summary }}</p>
+    <svg viewBox="0 0 200 110" width="180" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M1 1H199V109H1Z M24 1V26A76 76 0 0 0 176 26V1 M76 1V51H124V1 M100 1V10 M91 10H109"/>
+      <circle cx="100" cy="15" r="5"/>
+      <circle cx="100" cy="51" r="18"/>
+      <path d="M82 109a18 18 0 0 1 36 0"/>
+    </svg>
+    <p>I’ve coached fourth and fifth graders in boys’ basketball.</p>
+    <a href="https://open.spotify.com/playlist/13PbQQdVt41SQQkl8r3Xkm?si=1075789291ff4545">On repeat ↗</a>
+    <footer>
+      <a href="mailto:{{ bio.email }}">Email</a>
+      {% for profile in bio.profiles %}
+        <a href="{{ profile.url }}">{{ profile.network }}</a>
+      {% endfor %}
+    </footer>
+  </section>
+
+  <section id="essays">
+    <h2>Essays</h2>
+    {% assign essays = site.pages | where: "type", "essay" | sort: "date" | reverse %}
+    {% for essay in essays limit:6 %}
+      {% unless essay.draft %}
+        <a href="{{ essay.url | relative_url }}">{{ essay.title | escape }}</a>
+      {% endunless %}
+    {% endfor %}
+    <a href="{{ '/essays/' | relative_url }}">All essays ↗</a>
+  </section>
+</main>

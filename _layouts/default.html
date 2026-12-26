@@ -38,6 +38,7 @@
     </script>
     {% endif %}
 
+    {% if page.url == "/" %}<link rel="stylesheet" href="{{ "/css/sleeve.css" | relative_url }}">{% endif %}
     <title>{{ title }}</title>
   </head>
   <body>
